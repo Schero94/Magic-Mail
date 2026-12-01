@@ -1,8 +1,23 @@
 ## [Unreleased]
 
+Release type: patch (`fix(deps)`).
+
+### Changed
+
+* Raised the floors of runtime dependencies to the versions CI tests (same majors, `^` ranges kept; `peerDependencies` unchanged): `imapflow` ^2.9.1 → ^2.12.2, `nodemailer` ^10.3.1 → ^10.6.2, `postal-mime` ^4.1.4 → ^4.2.1, `sanitize-html` ^2.18.0 → ^2.18.2. `@strapi/utils` stays at ^5.57.0, the `@strapi/strapi` peer floor, because it has to resolve to the host's copy.
+
 ### Security
 
-* Lockfile and development tooling only. The published package (`dist`, `dependencies`, `peerDependencies`) does not change, so this needs no release.
+* **Ships with this release.** `sanitize-html` ^2.18.2 excludes 2.18.0 ([GHSA-c9rx-x947-fp3h](https://github.com/advisories/GHSA-c9rx-x947-fp3h), moderate: unbounded recursion when re-sanitizing the fallback of a discarded iframe; affected 2.18.0, fixed in 2.18.1). Magic Mail sanitises outgoing HTML with it, so an install of this version no longer accepts the affected release.
+* **Reaches your Strapi app only through its own lockfile.** These packages come from Strapi itself, not from a range this plugin sets, so a new plugin version cannot move them:
+  * `cross-spawn` ≥ 7.1.0 (critical, Windows only): `@strapi/utils` → `execa@5.1.1` → `cross-spawn ^7.0.3` already allows the fix. Run `npm update cross-spawn` in the app.
+  * `ws` ≥ 8.23.0 in the Strapi transfer CLI: `@strapi/data-transfer` (a dependency of `@strapi/strapi`) pins `ws` 8.21.2 exactly, up to 5.64.0, so `npm update ws` does not reach it. The app can add the same scoped override as this repository, `"overrides": { "@strapi/data-transfer": { "ws": "^8.23.0" } }`, to its own `package.json` until Strapi raises the pin.
+  * `glob` and `minimatch` pinned by `@strapi/core`, `@strapi/admin` and `@strapi/cloud-cli`: the same applies. The scoped `overrides` below can be copied into the app's `package.json`.
+  npm reads `overrides` only in the root project, so the overrides in this repository fix its own development tree and never reach an app that installs the plugin.
+* **Development and CI only** (no effect on an install): `terser` (build tooling), the `minimatch` copies in the build tooling of `@strapi/sdk-plugin`, and the `npm` CLI bundled in semantic-release.
+
+Details per advisory:
+
 * `cross-spawn` 7.0.6 → 7.1.2 by lockfile refresh ([GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m), critical: command injection on Windows when spawning batch files; fixed in 7.1.0). Paths: `@strapi/utils` → `execa@5.1.1` → `cross-spawn`, plus eslint, semantic-release and `@strapi/sdk-plugin` (development only). The plugin does not pin `cross-spawn`: `execa`'s range `^7.0.3` already allows 7.1.x, so a Strapi app picks up the fix from its own lockfile with `npm update cross-spawn`.
 * `glob` 13.0.6 → 14.0.7 ([GHSA-qxr8-q827-836c](https://github.com/advisories/GHSA-qxr8-q827-836c), moderate: `ignore` patterns lack the `braceExpandMax` limit; affected 13.0.5 to 14.0.5, fixed only in 14.0.6, with no fixed 13.x). Two scoped `overrides` in `package.json`, both for the development Strapi used by build and tests:
   * `"@strapi/core": { "glob": "^14.0.7" }`: `@strapi/core` 5.63.0 pins `glob` 13.0.6 exactly, and the newest release (5.64.0) still pins 13.0.7. `@strapi/core` only calls `glob(pattern, { cwd })` in its file loader, with the patterns `*/*.*(js|json)`, `**/content-types/**/schema.json` and `**/strapi-server.js`; glob 13.0.6 and 14.0.7 return the same files for them. Remove the override once `@strapi/core` depends on glob 14.0.6 or newer.
