@@ -134,7 +134,7 @@
     }
   },
   "overrides": {
-    "ws": "^8.22.0",
+    "ws": "^8.23.0",
     "vite": "^6.4.5",
     "esbuild": "$esbuild",
     "@rushstack/node-core-library": {
@@ -152,6 +152,15 @@
     },
     "@strapi/cloud-cli": {
       "minimatch": "^11.0.7"
+    },
+    "nodemon": {
+      "minimatch": "^11.0.8"
+    },
+    "@microsoft/api-extractor": {
+      "minimatch": "^11.0.8"
+    },
+    "@vue/language-core": {
+      "minimatch": "^11.0.8"
     }
   },
   "strapi": {
