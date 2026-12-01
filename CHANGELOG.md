@@ -1,4 +1,10 @@
-## [Unreleased]
+## [4.11.1](https://github.com/Schero94/Magic-Mail/compare/v4.11.0...v4.11.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** raise runtime dependency floors and ship the 2026-12-01 security fixes ([#49](https://github.com/Schero94/Magic-Mail/issues/49)) ([d3456d6](https://github.com/Schero94/Magic-Mail/commit/d3456d624e36ffeb5b23b035a8596f99a83b9b6b))
+
 
 Release type: patch (`fix(deps)`).
 
