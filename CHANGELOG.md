@@ -1,4 +1,10 @@
-## [Unreleased]
+## [4.11.2](https://github.com/Schero94/Magic-Mail/compare/v4.11.1...v4.11.2) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** patch dompurify, tar and minimatch advisories (2026-12-07) ([#51](https://github.com/Schero94/Magic-Mail/issues/51)) ([7509511](https://github.com/Schero94/Magic-Mail/commit/7509511dfb309be8f70ff1eb19d922ccb6485e77))
+
 
 ### Security (development dependencies only, no change to the published package)
 
