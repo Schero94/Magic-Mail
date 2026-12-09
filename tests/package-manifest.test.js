@@ -109,7 +109,7 @@ test('overrides do not pin known-vulnerable versions', () => {
     undefined,
     'a global undici override forces 7.x onto ^6 consumers'
   );
-  assert.equal(pkg.overrides['@rushstack/node-core-library']['.'], undefined);
+  assert.equal(pkg.overrides['@rushstack/node-core-library']?.['.'], undefined);
 });
 
 test('watch scripts produce the same server bundle as the build', () => {
