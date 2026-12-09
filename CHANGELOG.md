@@ -1,3 +1,34 @@
+## [Unreleased]
+
+Release type: patch (`fix(deps)`). No breaking change.
+
+### Summary
+
+MagicMail now requires `nodemailer` 10.6.6 or newer. Nodemailer 10.6.3 fixed a bug that could carry the attachments of one message into later messages sent with the same transport. MagicMail is now tested against Strapi 5.66.0 with Design System 2.5.0.
+
+### Action
+
+Run `npm update strapi-plugin-magic-mail`. It installs the newer `nodemailer` along with the plugin.
+
+### Changed
+
+* Raised the floor of the runtime dependency `nodemailer` from ^10.6.2 to ^10.6.6, the version CI tests. The releases in between fix the following:
+  * Attachments no longer leak into later messages (10.6.3).
+  * A pipelined SMTP refusal is reported as the server's rejection instead of a generic connection error (10.6.4, 10.6.5).
+  * Caller headers are dropped on cross-origin redirects of the built-in fetch (10.6.5).
+  * Cookie expiry dates are parsed correctly (10.6.6).
+* The other runtime dependencies are already current. `@strapi/utils` stays at ^5.57.0, the peer floor. `peerDependencies` are unchanged: Strapi `^5.57.0` and Design System `^2.2.4` stay supported, and the `peer-floor` CI job still tests them.
+* Development and CI now run on Strapi and Users & Permissions 5.66.0 with `@strapi/design-system`/`@strapi/icons` 2.5.0, the Design System that Strapi 5.66.0 ships. In Design System 2.4 and 2.5, the only component change is to `Alert`: its close button now renders only with `onClose`. MagicMail's `StaticAlert` already hides that button and stays as it is for hosts on older Design System versions. Nothing in the admin changes.
+* Updated development tooling: `eslint-config-prettier` 10.2.0, `globals` 17.15.0, `prettier` 3.10.2 and `styled-components` 6.7.0.
+
+### Removed
+
+* Removed three scoped overrides that are no longer needed:
+  * `@strapi/content-manager` → `dompurify`: Strapi 5.66.0 pins 3.5.0.
+  * `@microsoft/api-extractor` → `minimatch`: api-extractor 7.61.0 asks for `~11.0.9`, which resolves to the fixed 11.0.12.
+  * `@rushstack/node-core-library` → `ajv`: it now asks for `~8.20.0`, which is above the fixed 8.18.0.
+* The global `ws`, `vite`, `esbuild` and `nodemailer` overrides stay, because some dependents still admit older versions. The `undici`, `tar`, `glob`, `rimraf` and remaining `minimatch` overrides stay for the same reason.
+
 ## [4.11.2](https://github.com/Schero94/Magic-Mail/compare/v4.11.1...v4.11.2) (2026-12-07)
 
 
