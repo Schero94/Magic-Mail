@@ -1,14 +1,18 @@
-## [Unreleased]
+## [4.11.3](https://github.com/Schero94/Magic-Mail/compare/v4.11.2...v4.11.3) (2026-12-10)
 
-Release type: patch (`fix(deps)`). No breaking change.
-
-### Summary
+### What's in this release
 
 MagicMail now requires `nodemailer` 10.6.6 or newer. Nodemailer 10.6.3 fixed a bug that could carry the attachments of one message into later messages sent with the same transport. MagicMail is now tested against Strapi 5.66.0 with Design System 2.5.0.
 
-### Action
+### Do I need to do anything?
 
 Run `npm update strapi-plugin-magic-mail`. It installs the newer `nodemailer` along with the plugin.
+
+### Bug Fixes
+
+* **deps:** raise nodemailer to 10.6.6 and test on Strapi 5.66 ([#53](https://github.com/Schero94/Magic-Mail/issues/53)) ([83ef2a8](https://github.com/Schero94/Magic-Mail/commit/83ef2a86273ee331488d347bd730a3a8654ebd14))
+
+Release type: patch (`fix(deps)`). No breaking change.
 
 ### Changed
 
