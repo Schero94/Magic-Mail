@@ -9,10 +9,10 @@
 'use strict';
 
 const Mustache = require('mustache');
-const htmlToTextLib = require('html-to-text');
 const { errors } = require('@strapi/utils');
 const coordination = require('../utils/coordination');
 const { validate } = require('../validation');
+const { htmlToText } = require('../utils/html-to-text');
 const { templateContentHash } = require('../utils/email-preview');
 
 // Content Type UIDs
@@ -140,45 +140,6 @@ const coreInterpolations = (text) => {
 };
 
 /**
- * Safely convert HTML to plain text
- * Handles various html-to-text library versions
- */
-const convertHtmlToText = (html, options = { wordwrap: 130 }) => {
-  try {
-    if (!html || typeof html !== 'string') {
-      return '';
-    }
-
-    if (!htmlToTextLib) {
-      return html.replace(/<[^>]*>/g, '');
-    }
-
-    // Try different API styles
-    if (htmlToTextLib.htmlToText && typeof htmlToTextLib.htmlToText === 'function') {
-      return htmlToTextLib.htmlToText(html, options);
-    } else if (htmlToTextLib.convert && typeof htmlToTextLib.convert === 'function') {
-      return htmlToTextLib.convert(html, options);
-    } else if (typeof htmlToTextLib === 'function') {
-      return htmlToTextLib(html, options);
-    } else if (htmlToTextLib.default) {
-      if (typeof htmlToTextLib.default.htmlToText === 'function') {
-        return htmlToTextLib.default.htmlToText(html, options);
-      } else if (typeof htmlToTextLib.default.convert === 'function') {
-        return htmlToTextLib.default.convert(html, options);
-      } else if (typeof htmlToTextLib.default === 'function') {
-        return htmlToTextLib.default(html, options);
-      }
-    }
-
-    // Fallback
-    return html.replace(/<[^>]*>/g, '');
-  } catch (error) {
-    console.error('[magic-mail] Error converting HTML to text:', error.message);
-    return (html || '').replace(/<[^>]*>/g, '');
-  }
-};
-
-/**
  * Converts a users-permissions template (`<%= KEY %>`) to the editor's
  * placeholder form (`{{ KEY }}`). Only interpolations are converted;
  * anything else stays as stored (and is rejected again on save).
@@ -289,7 +250,7 @@ const renderTemplateContent = (content, data = {}) => {
   subject = subject.replace(/<%/g, '{{').replace(/%>/g, '}}');
 
   if ((!bodyText || !bodyText.length) && bodyHtml && bodyHtml.length) {
-    bodyText = convertHtmlToText(bodyHtml, { wordwrap: 130 });
+    bodyText = htmlToText(bodyHtml);
   }
 
   // Only Mustache tags are entity-decoded (editors store `{{ a &amp;&amp; b }}`
@@ -1303,7 +1264,7 @@ module.exports = ({ strapi }) => ({
       message,
       subject,
       bodyHtml: message,
-      bodyText: message ? convertHtmlToText(message, { wordwrap: 130 }) : '',
+      bodyText: htmlToText(message),
       coreEmailType,
       design: data?.design || null,
       placeholders: CORE_TEMPLATE_KEYS,

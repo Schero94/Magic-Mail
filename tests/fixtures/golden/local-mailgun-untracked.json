@@ -15,7 +15,7 @@
       ],
       [
         "text",
-        "HELLO \n\nada@example.test\n\nOneTwo & three<strong>raw</strong>\nShop [https://shop.example.test/a?x=1]"
+        "HELLO Ada <Lovelace>\n\nada@example.test\n\nOneTwo & three<strong>raw</strong>\nShop [https://shop.example.test/a?x=1]"
       ],
       ["h:Reply-To", "support@example.test"],
       ["h:X-Campaign", "golden"],
