@@ -1,14 +1,18 @@
-## [Unreleased]
+## [4.11.4](https://github.com/Schero94/Magic-Mail/compare/v4.11.3...v4.11.4) (2026-12-22)
 
-### Summary
+### What's in this release
 
 The text version of an email keeps personal data in headings and shows the address of linked images correctly. The plugin's own dependencies have no open `npm audit` findings, and addresses that mail programs read differently are no longer sent to the wrong mailbox. Tested on Strapi 5.67.0 with Design System 2.6.0.
 
-### Action
+### Do I need to do anything?
 
 Run `npm update strapi-plugin-magic-mail`. No configuration change is needed. If you pass recipients as text, separate them with a comma: an entry with two addresses and no comma, or with a second `@`, now has no recipient. `npm audit` in your project can still name MagicMail when Strapi or `react-router-dom` has a finding of its own, because the plugin declares them as peers.
 
 Release type: patch (`fix(deps)`). No breaking change.
+
+### Bug Fixes
+
+* **deps:** replace html-to-text and require nodemailer 10.6.11 ([#59](https://github.com/Schero94/Magic-Mail/issues/59)) ([4bc7ddd](https://github.com/Schero94/Magic-Mail/commit/4bc7ddd54f55acafacba14ae8e4a8e02775af0bc))
 
 ### Fixed
 
