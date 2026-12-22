@@ -46,7 +46,7 @@ updates:
       - dependency-name: '@strapi/*'
         update-types: ['version-update:semver-major']
       # The Design System and icons follow the minor the current Strapi admin
-      # ships (2.5.x in Strapi 5.66, devDependency ^2.5.0); the peer floor ^2.2.4 is tested in CI
+      # ships (2.6.x in Strapi 5.67, devDependency ^2.6.0); the peer floor ^2.2.4 is tested in CI
       # (job peer-floor), so only manual, reviewed bumps move these.
       - dependency-name: '@strapi/design-system'
         update-types: ['version-update:semver-major', 'version-update:semver-minor']
