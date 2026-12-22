@@ -25,7 +25,7 @@
         "content": [
           {
             "type": "text/plain",
-            "value": "HELLO \n\nada@example.test\n\nOneTwo & three<strong>raw</strong>\nShop [https://shop.example.test/a?x=1]"
+            "value": "HELLO Ada <Lovelace>\n\nada@example.test\n\nOneTwo & three<strong>raw</strong>\nShop [https://shop.example.test/a?x=1]"
           },
           {
             "type": "text/html",

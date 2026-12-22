@@ -30,7 +30,7 @@
       }
     ],
     "subject": "Welcome Ada <Lovelace> & friends",
-    "text": "HELLO \n\nada@example.test\n\nOneTwo & three<strong>raw</strong>\nShop [https://shop.example.test/a?x=1]",
+    "text": "HELLO Ada <Lovelace>\n\nada@example.test\n\nOneTwo & three<strong>raw</strong>\nShop [https://shop.example.test/a?x=1]",
     "html": "<html><body><h1>Hello Ada &lt;Lovelace&gt;</h1><p>ada@example.test</p><li>One</li><li>Two &amp; three</li><div><strong>raw</strong></div><a href=\"https://track.example.test/c/1\">Shop</a></body></html><img src=\"https://track.example.test/api/magic-mail/track/open/emailgolden1\" />",
     "attachments": [],
     "disableFileAccess": true,

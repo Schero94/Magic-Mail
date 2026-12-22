@@ -2,11 +2,24 @@
 
 ### Summary
 
-Tested on Strapi 5.67.0 with Design System 2.6.0. The published code does not change.
+The text version of an email keeps personal data in headings and shows the address of linked images correctly. The plugin's own dependencies have no open `npm audit` findings, and addresses that mail programs read differently are no longer sent to the wrong mailbox. Tested on Strapi 5.67.0 with Design System 2.6.0.
 
 ### Action
 
-Nothing is required.
+Run `npm update strapi-plugin-magic-mail`. No configuration change is needed. If you pass recipients as text, separate them with a comma: an entry with two addresses and no comma, or with a second `@`, now has no recipient. `npm audit` in your project can still name MagicMail when Strapi or `react-router-dom` has a finding of its own, because the plugin declares them as peers.
+
+Release type: patch (`fix(deps)`). No breaking change.
+
+### Fixed
+
+* Text version of a template without its own text: a placeholder in a heading was written in capitals (`{{ NAME }}` instead of `{{ name }}`) and therefore came out empty. Placeholders now stay as written.
+* A linked image printed its own address and the link without a space between them (`Shop [logo.png]https://example.com`). It now reads `Shop [logo.png] [https://example.com]`, and links in preformatted text get the same form.
+* Very deeply nested HTML is converted as well. Before, the conversion failed and only the tags were removed.
+
+### Security
+
+* `nodemailer` is raised to `^10.6.11`. An address such as `user@evil.example @company.example`, or one with spaces around a dot in front of the `@`, could be delivered to a different mailbox than a check of the address had approved ([GHSA-2rr7-3r8j-j22f](https://github.com/nodemailer/nodemailer/security/advisories/GHSA-2rr7-3r8j-j22f), [GHSA-7j7x-qp4q-rwj3](https://github.com/nodemailer/nodemailer/security/advisories/GHSA-7j7x-qp4q-rwj3), GHSA-ppgq-hq5v-jvjg and the follow-up fixes in 10.6.8 to 10.6.11). Such an address now names no recipient.
+* `html-to-text` is replaced by a converter in the plugin that uses `htmlparser2` 12, which `sanitize-html` already installs. `html-to-text` still needs an old `domutils` with six advisories, for example [GHSA-42h4-gpjh-8xhf](https://github.com/advisories/GHSA-42h4-gpjh-8xhf) and [GHSA-67qx-9g9r-35qr](https://github.com/advisories/GHSA-67qx-9g9r-35qr) (high). MagicMail never called the affected functions. The layout of the text is unchanged.
 
 ### Changed
 

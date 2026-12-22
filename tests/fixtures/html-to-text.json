@@ -1,0 +1,47 @@
+[
+  {
+    "name": "headings, paragraphs and inline markup",
+    "html": "<html><head><title>Title</title><style>p{color:red}</style></head><body><h1>Welcome</h1><p>Hello <b>bo</b>ld &amp; <i>nice</i> world</p><h4>Next</h4><p>Line one<br>Line two</p><script>alert(1)</script><!-- note --></body></html>",
+    "text": "WELCOME\n\nHello bold & nice world\n\nNEXT\n\nLine one\nLine two"
+  },
+  {
+    "name": "links",
+    "html": "<p>Open <a href=\"https://example.test/reset?code=1&amp;x=2\">the page</a>, <a href=\"mailto:help@example.test\">write</a>, <a href=\"#top\">top</a>, <a>plain</a> or <a href=\"https://example.test/empty\"></a></p>",
+    "text": "Open the page [https://example.test/reset?code=1&x=2], write [help@example.test], top, plain or https://example.test/empty"
+  },
+  {
+    "name": "lists",
+    "html": "<p>Items</p><ul><li>One</li><li>Two<ul><li>Nested</li></ul></li></ul><ol start=\"9\"><li>Nine</li><li>Ten<br>more</li></ol><ol type=\"a\"><li>x</li><li>y</li></ol><ol type=\"I\"><li>x</li><li>y</li><li>z</li><li>w</li></ol>",
+    "text": "Items\n\n * One\n * Two\n   * Nested\n\n 9.  Nine\n 10. Ten\n     more\n\n a. x\n b. y\n\n I.   x\n II.  y\n III. z\n IV.  w"
+  },
+  {
+    "name": "quote, rule and preformatted text",
+    "html": "<blockquote><p>Quoted text</p><p>Second</p></blockquote><hr><pre>  keep\n    this</pre>",
+    "text": "> Quoted text\n> \n> Second\n\n----------------------------------------------------------------------------------------------------------------------------------\n\n  keep\n    this"
+  },
+  {
+    "name": "layout tables",
+    "html": "<table width=\"600\"><tbody><tr><td><div>Left</div></td><td><div>Right</div></td></tr><tr><td><p>Bottom</p></td></tr></tbody></table>",
+    "text": "Left\nRight\n\nBottom"
+  },
+  {
+    "name": "images",
+    "html": "<p><img src=\"https://example.test/a.png\" alt=\"A bike\"> <img src=\"b.png\"> <img alt=\"only text\"></p>",
+    "text": "A bike [https://example.test/a.png] [b.png] only text"
+  },
+  {
+    "name": "word wrap at 130 characters",
+    "html": "<p>Every order is packed by hand and leaves our house within one working day. Every order is packed by hand and leaves our house within one working day. Every order is packed by hand and leaves our house within one working day. Every order is packed by hand and leaves our house within one working day. Every order is packed by hand and leaves our house within one working day. </p><ul><li>A long list item wraps with its text aligned below the first line. A long list item wraps with its text aligned below the first line. A long list item wraps with its text aligned below the first line. A long list item wraps with its text aligned below the first line. </li></ul>",
+    "text": "Every order is packed by hand and leaves our house within one working day. Every order is packed by hand and leaves our house\nwithin one working day. Every order is packed by hand and leaves our house within one working day. Every order is packed by hand\nand leaves our house within one working day. Every order is packed by hand and leaves our house within one working day.\n\n * A long list item wraps with its text aligned below the first line. A long list item wraps with its text aligned below the first\n   line. A long list item wraps with its text aligned below the first line. A long list item wraps with its text aligned below the\n   first line."
+  },
+  {
+    "name": "white space, entities and long words",
+    "html": "<p>  a \n b&nbsp;c &lt;b&gt; &quot;q&quot; Gr&uuml;&szlig;e </p><div>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx end</div>",
+    "text": "a b c <b> \"q\" Grüße\n\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nend"
+  },
+  {
+    "name": "mustache tags",
+    "html": "<p>Hello {{ user.name }}, your code is {{code}}.</p>{{#items}}<p>{{ title }}</p>{{/items}}<a href=\"{{ url }}\">Open</a>",
+    "text": "Hello {{ user.name }}, your code is {{code}}.\n\n{{#items}}\n\n{{ title }}\n\n{{/items}}Open [{{ url }}]"
+  }
+]
