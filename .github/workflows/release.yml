@@ -40,6 +40,8 @@ jobs:
         with:
           node-version: '22'
           package-manager-cache: false
+      - name: Use npm 11 (the lockfile is written by npm 11)
+        run: npm install --global npm@11 --no-audit --no-fund
 
       - name: Install dependencies (no lifecycle scripts)
         run: npm ci --ignore-scripts
