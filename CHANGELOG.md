@@ -1,3 +1,19 @@
+## [Unreleased]
+
+### Summary
+
+This release is tested on Strapi 5.68.0 with Design System 2.7.0. The plugin code is the same as in the previous release; it now requires `imapflow` 2.15.1, `postal-mime` 4.2.2, `sanitize-html` 2.19.0 or newer.
+
+### Action
+
+Nothing is required for the plugin. Strapi 5.68.0 itself contains security fixes, so updating Strapi is recommended.
+
+### Changed
+
+* Runtime dependencies are raised to their current versions: `imapflow` 2.15.1, `postal-mime` 4.2.2, `sanitize-html` 2.19.0. Each was at least seven days old, and its npm registry signature was verified.
+* Development and CI run on Strapi 5.68.0 (`@strapi/strapi`, `@strapi/plugin-users-permissions`, `@strapi/utils`) and `@strapi/design-system`/`@strapi/icons` 2.7.0, the versions the Strapi 5.68 admin ships. Peer ranges are unchanged, so older supported Strapi versions keep working.
+* Releases are built with semantic-release 26 and its current plugins on Node.js 26. This concerns the release job only; the Node.js range of the plugin is unchanged.
+
 ## [4.11.4](https://github.com/Schero94/Magic-Mail/compare/v4.11.3...v4.11.4) (2026-12-22)
 
 ### What's in this release

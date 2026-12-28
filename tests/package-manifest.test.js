@@ -179,7 +179,8 @@ test('npm pack ships only dist, the entry shims and the package docs', () => {
     encoding: 'utf8',
     stdio: ['ignore', 'pipe', 'ignore'],
   });
-  const [{ files }] = JSON.parse(output);
+  // npm 11 prints an array, npm 12 an object keyed by package name.
+  const [{ files }] = Object.values(JSON.parse(output));
   const allowed =
     /^(dist\/(admin|server)\/[^/]+|strapi-(admin|server)\.js|README\.md|LICENSE|CHANGELOG\.md|package\.json)$/;
   const unexpected = files.map((file) => file.path).filter((file) => !allowed.test(file));
