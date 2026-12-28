@@ -1,12 +1,16 @@
-## [Unreleased]
+## [4.11.5](https://github.com/Schero94/Magic-Mail/compare/v4.11.4...v4.11.5) (2026-12-28)
 
-### Summary
+### What's in this release
 
 This release is tested on Strapi 5.68.0 with Design System 2.7.0. The plugin code is the same as in the previous release; it now requires `imapflow` 2.15.1, `postal-mime` 4.2.2, `sanitize-html` 2.19.0 or newer.
 
-### Action
+### Do I need to do anything?
 
 Nothing is required for the plugin. Strapi 5.68.0 itself contains security fixes, so updating Strapi is recommended.
+
+### Bug Fixes
+
+* **compat:** support Strapi 5.68 and update dependencies ([#66](https://github.com/Schero94/Magic-Mail/issues/66)) ([deb8775](https://github.com/Schero94/Magic-Mail/commit/deb8775ba42ea15b6d463f031623801d997acdfa))
 
 ### Changed
 
